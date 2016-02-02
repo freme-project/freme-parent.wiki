@@ -1,0 +1,66 @@
+# File and folder structure
+
+A FREME package consists of at least these files
+
+* pom.xml
+* src/main/resources/package.xml
+
+Usually there are some more configuration files, e.g.
+
+* src/main/resources/application.properties
+* src/main/resources/log4j.properties
+
+# pom.xml
+
+FREME uses Maven as build system. This is the code for a FREME packages pom.xml file:
+
+```
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>eu.freme.packages</groupId>
+    <artifactId>package-parent</artifactId>
+    <version>0.1-SNAPSHOT</version>
+  </parent>
+  <artifactId>broker-dev</artifactId>
+	<repositories>
+		<repository>
+			<id>freme-release</id>
+			<name>freme-nexus</name>
+			<url>http://rv1443.1blu.de/nexus/content/repositories/releases/</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
+		<repository>
+			<id>freme-nexus</id>
+			<name>freme-nexus</name>
+			<url>http://rv1443.1blu.de/nexus/content/repositories/snapshots/</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+		</repository>
+	</repositories>
+	
+	<dependencies>
+		<dependency>
+			<groupId>eu.freme.bservices</groupId>
+			<artifactId>user-controller</artifactId>
+			<version>0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>eu.freme.e-services</groupId>
+			<artifactId>tilde-services</artifactId>
+			<version>0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>eu.freme.bservices</groupId>
+			<artifactId>package-maker</artifactId>
+			<version>0.1-SNAPSHOT</version>
+		</dependency>
+	</dependencies>
+
+</project>
+```
+
+It derives from eu.freme.packages.package-parent. Further it defines the FREME maven repositories so it knows where to download the Maven artifacts. Further it defines a set of dependencies on FREME b-Services and e-Services. When you create your own FREME package you only have to modify the dependencies.

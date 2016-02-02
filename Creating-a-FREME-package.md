@@ -12,7 +12,7 @@ Usually there are some more configuration files, e.g.
 
 # pom.xml
 
-FREME uses Maven as build system. This is the code for a FREME packages pom.xml file:
+FREME uses Maven as build system. The pom.xml file of a FREME package specifies the maven artifacts that should be pulled in as dependencies. This is the code for a FREME packages pom.xml file:
 
 ```
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -64,3 +64,25 @@ FREME uses Maven as build system. This is the code for a FREME packages pom.xml 
 ```
 
 It derives from eu.freme.packages.package-parent. Further it defines the FREME maven repositories so it knows where to download the Maven artifacts. Further it defines a set of dependencies on FREME b-Services and e-Services. When you create your own FREME package you only have to modify the dependencies.
+
+# package.xml
+
+The package.xml specifies which b-Services and e-Services should start when the package is started. These services have to be specified as dependencies before they can be started. It is a Spring XML configuration file. In the FREME use case the syntax is reduced so it only uses import directives. This example shows an example of a package.xml:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+	http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context
+	http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<import resource="classpath:spring-configurations/freme-common.xml" />
+	<import resource="classpath:spring-configurations/user-controller.xml" />
+	<import resource="classpath:spring-configurations/tilde-translation.xml" />
+</beans>
+```
+
+Most of this example is boilerplate code. The interesting part are the three lines starting with `<import`. Three XML configurations are imported into the package. First FREMECommon is loaded which is necessary for every FREME package. Then it loads the user controller and the Tilde ETranslation service.

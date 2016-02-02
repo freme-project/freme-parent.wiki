@@ -1,4 +1,6 @@
-# File and folder structure
+# Create the package
+
+## File and folder structure
 
 A FREME package consists of at least these files
 
@@ -10,7 +12,7 @@ Usually there are some more configuration files, e.g.
 * src/main/resources/application.properties
 * src/main/resources/log4j.properties
 
-# pom.xml
+## pom.xml
 
 FREME uses Maven as build system. The pom.xml file of a FREME package specifies the maven artifacts that should be pulled in as dependencies. This is the code for a FREME packages pom.xml file:
 
@@ -22,6 +24,7 @@ FREME uses Maven as build system. The pom.xml file of a FREME package specifies 
     <artifactId>package-parent</artifactId>
     <version>0.1-SNAPSHOT</version>
   </parent>
+
   <artifactId>broker-dev</artifactId>
 	<repositories>
 		<repository>
@@ -65,7 +68,7 @@ FREME uses Maven as build system. The pom.xml file of a FREME package specifies 
 
 It derives from eu.freme.packages.package-parent. Further it defines the FREME maven repositories so it knows where to download the Maven artifacts. Further it defines a set of dependencies on FREME b-Services and e-Services. When you create your own FREME package you only have to modify the dependencies.
 
-# package.xml
+## package.xml
 
 The package.xml specifies which b-Services and e-Services should start when the package is started. These services have to be specified as dependencies before they can be started. It is a Spring XML configuration file. In the FREME use case the syntax is reduced so it only uses import directives. This example shows an example of a package.xml:
 
@@ -86,3 +89,37 @@ The package.xml specifies which b-Services and e-Services should start when the 
 ```
 
 Most of this example is boilerplate code. The interesting part are the three lines starting with `<import`. Three XML configurations are imported into the package. First FREMECommon is loaded which is necessary for every FREME package. Then it loads the user controller and the Tilde ETranslation service.
+
+## Additional configuration files
+
+Typically a FREME package has more configuration files.
+
+* log4j.properties is used to configure the logging behaviour.
+* application.properties is a standard Java properties file for configuration settings.
+
+# Running the package
+
+This section will guide the reader through creating a binary distribution out of the FREME package and start the server.
+
+## Create binary distribution
+
+In a terminal (can be Linux, Windows or Mac) navigate to the folder of the FREME package and type
+
+```
+mvn package
+```
+
+This will create the binary distribution. It will reside in `target/freme-distribution-assembly/freme-distribution/`. You can copy this folder to any location or server.
+In order to run it you should make the scripts in the `bin` folder executable:
+
+```
+chmod +x bin/*.sh
+```
+
+## Starting the server
+
+In the terminal navigate to the folder of the binary distribution. Then run
+
+```
+bin/start_server.sh
+```

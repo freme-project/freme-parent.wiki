@@ -1,3 +1,12 @@
+This article will guide you through the process of creating a FREME package, creating a binary distribution and running that package.
+
+# Prerequisites
+
+This guide is platform independent and works on Linux, Windows and Mac environments. You need to have the following software installed:
+
+* Java (version 8 or higher)
+* Maven (version 3.0.5 or higher)
+
 # Create the package
 
 ## File and folder structure

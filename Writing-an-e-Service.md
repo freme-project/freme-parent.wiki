@@ -1,5 +1,9 @@
 This tutorial explains how to implement a new e-Service in FREME. A FREME e-Service is an enrichment service for Natural Language Processing exposed via a REST API and that follows the NIF API specifications. You can find the full source code of the tutorial in the e-capitalization project in the [freme-examples](https://github.com/freme-project/freme-examples) GitHub repository.
 
+# Table of Contents
+
+[Explanation of the e-Service](#explanation-of-the-e-service)
+
 # Explanation of the e-Service
 
 This e-Service is called e-Capitalization. It enriches text with a capitalized version of it. Like all FREME e-Services it takes NIF or plaintext as input. Example for NIF input is

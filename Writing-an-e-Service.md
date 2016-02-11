@@ -2,13 +2,13 @@ This tutorial explains how to implement a new e-Service in FREME. A FREME e-Serv
 
 # Table of Contents
 
-[Explanation of the e-Service](#explanation-of-the-e-service)
-[File / folder structure](#file--folder-structure)
-[pom.xml explained](#pomxml-explained)
-[ECapitalizationService.java explained](#ecapitalizationservicejava-explained)
-[e-capitalization.xml explained](#e-capitalizationxml-explained)
-[ECapitalizationServiceTest.java explained](#ecapitalizationservicetestjava-explained)
-[e-capitalization-test-package.xml explained](#e-capitalization-test-packagexml-explained)
+* [Explanation of the e-Service](#explanation-of-the-e-service)
+* [File / folder structure](#file--folder-structure)
+* [pom.xml explained](#pomxml-explained)
+* [ECapitalizationService.java explained](#ecapitalizationservicejava-explained)
+* [e-capitalization.xml explained](#e-capitalizationxml-explained)
+* [ECapitalizationServiceTest.java explained](#ecapitalizationservicetestjava-explained)
+* [e-capitalization-test-package.xml explained](#e-capitalization-test-packagexml-explained)
 
 # Explanation of the e-Service
 

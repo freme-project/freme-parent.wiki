@@ -127,7 +127,9 @@ chmod +x bin/*.sh
 
 ## Starting the server
 
-In the terminal navigate to the folder of the binary distribution. Then run
+*From the command line*
+
+In the terminal navigate to the folder of the binary distribution.
 
 ```
 bin/start_server.sh

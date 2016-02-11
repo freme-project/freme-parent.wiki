@@ -46,3 +46,75 @@ The example project consists of 5 files:
 * [pom.xml](https://github.com/freme-project/freme-examples/blob/master/e-capitalization/pom.xml) is the maven configuration file of the project.
 * [e-capitalization.xml](https://github.com/freme-project/freme-examples/blob/master/e-capitalization/src/main/resources/spring-configurations/e-capitalization.xml) is the spring configuration file that needs to be imported in order to add the e-Capitalization service to a FREME package.
 * [e-capitalization-test-package.xml](https://github.com/freme-project/freme-examples/blob/master/e-capitalization/src/test/resources/e-capitalization-test-package.xml) is a FREME package that starts only e-Capitalization service for the unit tests.
+
+# ECapitalizationService.java explained
+
+This guide explains the source code in [ECapitalizationService.java](https://github.com/freme-project/freme-examples/blob/master/e-capitalization/src/main/java/eu/freme/eservices/example/ECapitalizationService.java). It creates a REST endpoint according to the [NIF specifications](http://persistence.uni-leipzig.org/nlp2rdf/specification/api.html) that accepts as input plaintext and RDF in various serialization formats. It then performs the enrichment and adds the enrichment to the RDF model. Then it returns the response to the client. The response can be send in various RDF serialization formats.
+
+e-Capitalization is a single class that starts with these source code lines:
+
+```
+@RestController
+public class ECapitalizationService extends BaseRestController {
+
+	Logger logger = Logger.getLogger(ECapitalizationService.class);
+
+	@Autowired
+	RestHelper restHelper;
+
+	@Autowired
+	RDFConversionService rdfConversionService;
+```
+
+The annotation @RestController tells Spring to look for rest endpoints in this class. Then the class ECapitalizationService extends BaseRestController. This adds some convenience methods, e.g. a custom exception handler. Then a logger is initialized. FREME uses the [Apache Log4j](http://logging.apache.org/log4j/2.x/) logging library.
+
+Then two spring beans are autowired. FREME internally relies heavily on Spring and Dependency Injection. An explanation of dependency injection is out of scope of this tutorial. Extensive documentation on the topic can be found in the [documentation of the Spring framework](http://docs.spring.io/spring/docs/current/spring-framework-reference/html/beans.html).
+
+Next we setup a REST endpoint and parse the NIF input:
+```
+	@RequestMapping(value = "/e-capitalization", method = RequestMethod.POST)
+	public ResponseEntity<String> example(HttpServletRequest request) {
+
+		NIFParameterSet parameters = restHelper.normalizeNif(request, false);
+		Model model = restHelper.convertInputToRDFModel(parameters);
+```
+
+The first two lines create a REST endpoint `/e-capitalization` that listens on the HTTP POST methods. There is a good tutorial on [Building a RESTful Web Service with Spring MVC](http://spring.io/guides/gs/rest-service/). This is standard Spring MVC.
+
+The next two lines use the RestHelper. This component exposes convenience methods by the FREME framework to make a REST API conform to the [NIF specifications](http://persistence.uni-leipzig.org/nlp2rdf/specification/api.html). For example, in NIF you can submit the data either via the request body or via a parameter in the query string. You can submit the data in plaintext or in various RDF formats. Further some parameters have long forms (e.g.  `input`) and short forms (`i`). The function restHelper.normalizeNIF makes these easier. It extracts all necessary information from the HttpServletRequest and converts it to a NIFParameterSet. The NIFParameterSet provides easy access to all NIF related parameters.
+
+The input data can come in multiple formats restHelper.convertInputToRDFModel converts all these formats to an RDF model. This model uses the [Apache Jena library](https://jena.apache.org/). Using this library you can perform all types of RDF manipulation.
+
+```
+		Statement textForEnrichment;
+		try {
+			textForEnrichment = rdfConversionService
+					.extractFirstPlaintext(model);
+		} catch (Exception e) {
+			logger.error(e);
+			throw new InternalServerErrorException();
+		}
+		if (textForEnrichment == null) {
+			throw new BadRequestException("Could not find input for enrichment");
+		}
+		String plaintext = textForEnrichment.getObject().asLiteral()
+				.getString();
+```
+
+This piece of code extracts the plaintext for enrichment out of the Jena RDF model. The core is rdfConversionService.extractFirstPlaintext which looks for the first plaintext annotation it can find in the source code and returns a Statement. A Statement is an RDF triple. It catches any exception that occurs in extractFirstPlaintext(). It uses the logger to write the exception in the log file. Then it throws a general InternalServerErrorException(). The exception should not be send to the client directly because it might contain internal information. The InternalServerErrorException formats the exception in a nice way and sets the HTTP status code to 500 (Internal Server Error). In the last line of source code the plaintext is extracted out of the RDF statement.
+
+```
+		String enrichment = plaintext.toUpperCase();
+		Property property = model
+				.createProperty("http://freme-project.eu/example-enrichment");
+		textForEnrichment.getSubject().addLiteral(property, enrichment);
+```
+
+This code performs the enrichment, creates a new RDF property and adds a new triple to the RDF model.
+
+```
+		return restHelper.createSuccessResponse(model,
+				parameters.getOutformat());
+```
+
+This last line uses restHelper.createSuccessResponse to send the model to the client. Again it supports various RDF serialization formats according to the NIF specification.

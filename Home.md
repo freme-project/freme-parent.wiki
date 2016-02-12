@@ -1,1 +1,11 @@
-Welcome to the freme-parent wiki!
+This is the documentation of the FREME architecture.
+
+These three articles contain information on how to do software development using the FREME framework:
+
+* [Creating a basic service](https://github.com/freme-project/freme-parent/wiki/Creating-a-basic-service)
+* [Setup FREME in the IDE](https://github.com/freme-project/freme-parent/wiki/Setup-FREME-in-the-IDE)
+* [Writing an e Service](https://github.com/freme-project/freme-parent/wiki/Writing-an-e-Service)
+
+This article shows how to deploy FREME on a server:
+
+* [Creating and running a FREME package](https://github.com/freme-project/freme-parent/wiki/Creating-and-running-a-FREME-package)

@@ -47,7 +47,7 @@ Every Spring MVC filter overrides the method doFilter. It is executed upon every
 
 ## Spring XML configuration
 
-The Spring XML configuration is provided by the file [example-logger.xml](https://github.com/freme-project/freme-examples/blob/master/logging-filter/src/main/resources/spring-configurations/example-logger.xml). As all Spring configurations it resides in the folder "spring-configurations". It instructs the Spring application context to perform a component scan on the package `eu.freme.bservices.example.loggingfilter`. Through this configuration Spring will find the Bean defined by ExampleLoggingFilter.java and initialize the filter.
+The Spring XML configuration is provided by the file [example-logger.xml](https://github.com/freme-project/freme-examples/blob/master/logging-filter/src/main/resources/spring-configurations/example-logger.xml). As all Spring configurations it resides in the resource folder "spring-configurations". It instructs the Spring application context to perform a component scan on the package `eu.freme.bservices.example.loggingfilter`. Through this configuration Spring will find the Bean defined by ExampleLoggingFilter.java and initialize the filter.
 
 # Testing the filter
 

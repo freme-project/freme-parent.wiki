@@ -4,7 +4,7 @@ These three articles contain information on how to do software development using
 
 * [Creating a basic service](https://github.com/freme-project/freme-parent/wiki/Creating-a-basic-service)
 * [Setup FREME in the IDE](https://github.com/freme-project/freme-parent/wiki/Setup-FREME-in-the-IDE)
-* [Writing an e Service](https://github.com/freme-project/freme-parent/wiki/Writing-an-e-Service)
+* [How to write an e-Service](https://github.com/freme-project/freme-parent/wiki/How-to-write-an-e-Service)
 * [Security aware programming](https://github.com/freme-project/freme-parent/wiki/Security-aware-programming)
 
 This article shows how to deploy FREME on a server:

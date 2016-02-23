@@ -58,7 +58,14 @@ public class SimpleEntity extends OwnedResource {
     @Lob
     String someData;
 
-    public SimpleEntity(){super();}
+    //// This constructor is needed for spring jpa model
+    //// construction. This occures very early in the Spring
+    //// processing, so we call the parent constructor with 
+    //// a parameter, which makes to set the owner to this value, 
+    //// "null" in our case. Just calling "super();" would
+    //// try to set the current authenticated user as owner, 
+    //// which does not exist during jpa model construction.
+    public SimpleEntity(){super(null);}
    
     public String getSomeData(){
        return someData;
@@ -264,8 +271,14 @@ public class SimpleEntityController extends OwnedResourceManagingController<Simp
 
 // TODO: fix/explain the following!
 
-The class `OwnedResourceManagingHelper` in the package `eu.freme.bservices.testhelper` contains functionality to ease testing of the CRUD methods.
-
+The class `OwnedResourceManagingHelper` in the package `eu.freme.bservices.testhelper` contains functionality to ease testing of the CRUD methods. The test setting should be similar to the one described in [How to write an e Service](https://github.com/freme-project/freme-parent/wiki/How-to-write-an-e-Service#ecapitalizationservicetestjava-explained).
+OwnedResourceManagingHelper includes the following methods:
+ * `checkCRUDOperations`: check CRUD (CREATE, READ, UPDATE and DELETE) operations of the controller
+ * `createEntity`: sends a request to the controller to create an entity 
+ * `getEntity`: sends a request to the controller to fetch a certain entity
+ * `getAllEntities`: sends a request to the controller to fetch all read accessible entities, for further infromation, see [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html)
+ * `updateEntity`: sends a request to the controller to update a certain entity
+ * `deleteEntity`: sends a request to the controller to delete a certain entity
 
 ```
 public class SimpleEntityControllerTest {
@@ -274,18 +287,50 @@ public class SimpleEntityControllerTest {
     private OwnedResourceManagingHelper<SimpleEntity> ormh;
     final static String serviceUrl = "/mysandbox";
 
+    //// initialize the ApplicationContext, helper objects and authenticate the users needed for the tests
     public SparqlConverterControllerTest() throws  UnirestException {
+        //// load the needed modules and create the ApplicationContext
         ApplicationContext context = IntegrationTestSetup.getContext("simple-entity-controller-test-package.xml");
+        //// Create the AuthenticatedTestHelper.
+        //// It provides tokens for a userWithPermission, a userWithoutPermission and an admin.
+        //// There is no difference between the userWithPermission and the userWithoutPermission,
+        //// but it is intended to use the first one to create items, so it will be the owner of them,
+        //// and check access restrictions with the other.
         ath = context.getBean(AuthenticatedTestHelper.class);
-        ormh = new OwnedResourceManagingHelper<>(serviceUrl,SimpleEntity.class, ath, null);
+        //// Create a OwnedResourceManagingHelper handling SimpleEntity entities.
+        //// All CRUD operations will be send to the management endpoints at serviceUrl ("/mysandbox") 
+        //// according to the RequestMapping annotation of the SimpleEntityController. 
+        //// To let the ormh convert the SimpleEntity to json and back to check its content,
+        //// the entity class has to be provided as second argument.
+        //// Furthermore, it needs the AuthenticatedTestHelper.
+        ormh = new OwnedResourceManagingHelper<>(serviceUrl, SimpleEntity.class, ath);
+        //// create the tokens for the users described above
         ath.authenticateUsers();
     }
 
     @Test
     public void testSimpleEntityManagement() throws UnirestException, IOException {
-        SimpleEntityRequest request = new SimpleEntityRequest("data1");
+        //// Set up two requests.
+        //// SimpleEntityRequests are helper objects of the package eu.freme.bservices.testhelper 
+        //// containing a string holding the body and lists for parameters and headers.
+        //// The createRequest just has the body="data1"
+        SimpleEntityRequest createRequest = new SimpleEntityRequest("data1");
+        //// The updateRequest just has the body="data2"
         SimpleEntityRequest updateRequest = new SimpleEntityRequest("data2");
-        ormh.checkCRUDOperations(request, updateRequest);
+        
+        //// Set up a SimpleEntity which has to be contained in the result
+        //// of the createRequest.
+        SimpleEntity expectedCreatedEntity = new SimpleEntity();
+        expectedCreatedEntity.setSomeData("data1"); 
+        //// Set up a SimpleEntity which has to be contained in the result
+        //// of the updateRequest .
+        SimpleEntity expectedUpdatedEntity = new SimpleEntity();
+        expectedUpdatedEntity.setSomeData("data2");
+
+        //// Let the ormh do all CRUD checks. To Check the behaviour when 
+        //// calling not existing entities, we have to provide an identifier
+        //// which must not belong to an entity: "9999".
+        ormh.checkCRUDOperations(createRequest , updateRequest, expectedCreatedEntity, expectedUpdatedEntity, "9999");
     }
 }
 

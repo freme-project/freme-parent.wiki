@@ -18,7 +18,7 @@ A full implementation of restricted database entities has to contain implementat
 * OwnedResourceRepository: define the interface to the database
 * OwnedResourceDAO: define CRUD operations
 
-Check out the [freme-examples git repository](https://github.com/freme-project/freme-examples), it contains the module [diary](https://github.com/freme-project/freme-examples/tree/master/diary) which provides two well documented working examples of implemented OwnedResources.
+**NOTE**: Check out the [freme-examples git repository](https://github.com/freme-project/freme-examples), it contains the module [diary](https://github.com/freme-project/freme-examples/tree/master/diary) which provides two well documented working examples of implemented OwnedResources.
 
 Have a look at the [Spring Security Reference Documentation](https://docs.spring.io/spring-security/site/docs/3.0.x/reference/springsecurity.html) if you want to dive deeper into the topic.
    

@@ -16,7 +16,7 @@ A full implementation of restricted database entities has to contain implementat
 * OwnedResourceRepository: define the interface to the database
 * OwnedResourceDAO: define CRUD operations
 
-Check out the [freme-examples git repository](https://github.com/freme-project/freme-examples), it contains the module [diary](https://github.com/freme-project/freme-examples/tree/master/diary) which provides two working examples of implemented OwnedResources.
+Check out the [freme-examples git repository](https://github.com/freme-project/freme-examples), it contains the module [diary](https://github.com/freme-project/freme-examples/tree/master/diary) which provides two well documented working examples of implemented OwnedResources.
 
 Have a look at the [Spring Security Reference Documentation](https://docs.spring.io/spring-security/site/docs/3.0.x/reference/springsecurity.html) if you want to dive deeper into the topic.
    
@@ -50,13 +50,14 @@ package eu.freme.common.persistence.model
 //// uncomment this to set a specific table name
 // @Table(name = "TABLE_NAME")
 public class SimpleEntity extends OwnedResource {
-
+    
+    //// see description below (Using complex objects)
+    // @JsonIgnore 
     @Lob
     String someData;
 
     public SimpleEntity(){super();}
    
-    
     public String getSomeData(){
        return someData;
     }
@@ -68,32 +69,55 @@ public class SimpleEntity extends OwnedResource {
     //// uncomment this if you want to use 'name' as object identifier instead of the 'id' field
     // String name;
     //
+    // @JsonIgnore
+    // @Override
+    // public String getIdentifier(){
+    //    return getName();
+    // }
+    //
     // public String getName(){
     //    return name;
     // }
     //    
     // public void setName(String newName){
     //    this.name = newName;
-    // }
+    // }   
     
-    
-    //// using manual (de)serialization
-    // 
-    // @JsonIgnore
-    // public List<OtherClass> getDeserializedData(){
+    //// Using complex objects
+    //// If you want to use complex objects 
+    //// with manual (de)serialization,
+    //// add @JsonIgnore to the serialized data to avoid 
+    //// replication in the produced json.
+    // @Transient // do not persist this to the database
+    // List<OtherClass> deserializedData;
+    //
+    //// Furthermore, overwrite the following methods:
+    //// This is executed after the entity was created from the database content
+    // @Override
+    // public void postFetch(){
     //   // do deserialization via Jackson
     //   ObjectMapper mapper = new ObjectMapper();
-    //   return mapper.readValue(someData,
-    //   				TypeFactory.defaultInstance().constructCollectionType(List.class, OtherClass.class));
+    //   deserializedData = mapper.readValue(someData,
+    //   		TypeFactory.defaultInstance().constructCollectionType(List.class, OtherClass.class));
     // }
-    //
-    // @JsonIgnore
-    // public void setSerializedData(List<OtherClass> newObjects){
+    // 
+    //// This is executed before the entity will be persisted to the database
+    // @Override
+    // public void preSave(){     
     //   // do serialization via Jackson
     //   ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-    //   someData = ow.writeValueAsString(newObjects);
+    //   someData = ow.writeValueAsString(deserializedData);
     // }
-    
+    //
+    //// And define the getter/setter to access the deserialized data directly:
+    // 
+    // public List<OtherClass> getDeserializedData(){ 
+    //    return deserializedData;
+    // }
+    // 
+    // public void setDeserializedData(List<OtherClass> newData){
+    //    this.deserializedData = newData;
+    // }
 }
 ```
 
@@ -140,7 +164,9 @@ import org.springframework.stereotype.Component;
 public class SimpleEntityDAO extends OwnedResourceDAO<SimpleEntity> {
 
 public String tableName() {
-   return SimpleEntity.class.getSimpleName(); //unless you have not set a specific table name in the model class via the @Table(name = "TABLE_NAME") annotation
+   //// unless you have not set a specific table name in the model class 
+   //// via the @Table(name = "TABLE_NAME") annotation
+   return SimpleEntity.class.getSimpleName(); 
 }
 ```
  
@@ -152,6 +178,10 @@ public SimpleEntity findOneByIdentifierUnsecured(String identifier){
    return ((SimpleEntityRepository)repository).findOneByName(identifier);
 }
 ```
+
+Classes inheriting from OwnedResourceDAO also can check the read and write access for an entity directly by calling
+`checkReadAccess(Entity entity)` and `checkWriteAccess(Entity entity)`.
+
 
 ## REST controller
 
@@ -206,7 +236,8 @@ public class SimpleEntityController extends OwnedResourceManagingController<Simp
     protected SimpleEntity createEntity(String body, Map<String, String> parameters, Map<String, String> headers) throws BadRequestException {
         //// implement body/parameter validation here
         SimpleEntity newEntity = new SimpleEntity();
-        newEntity.setSomeData(body);        
+        newEntity.setSomeData(body); 
+        return newEntity;       
     }
 
     @Override
@@ -249,7 +280,3 @@ public class SimpleEntityControllerTest {
 }
 
 ```
-
-## Authentication
-
-// TODO

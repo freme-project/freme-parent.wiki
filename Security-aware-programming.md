@@ -269,9 +269,8 @@ public class SimpleEntityController extends OwnedResourceManagingController<Simp
 
 ## Test the REST controller
 
-// TODO: fix/explain the following!
-
 The class `OwnedResourceManagingHelper` in the package `eu.freme.bservices.testhelper` contains functionality to ease testing of the CRUD methods. The test setting should be similar to the one described in [How to write an e Service](https://github.com/freme-project/freme-parent/wiki/How-to-write-an-e-Service#ecapitalizationservicetestjava-explained).
+
 OwnedResourceManagingHelper includes the following methods:
  * `checkCRUDOperations`: check CRUD (CREATE, READ, UPDATE and DELETE) operations of the controller
  * `createEntity`: sends a request to the controller to create an entity 
@@ -280,14 +279,18 @@ OwnedResourceManagingHelper includes the following methods:
  * `updateEntity`: sends a request to the controller to update a certain entity
  * `deleteEntity`: sends a request to the controller to delete a certain entity
 
+The Following code should work together with the implementations of OwnedResource, 
+OwnedResourceDAO and OwnedResourceRepository from above.
+
 ```
 public class SimpleEntityControllerTest {
     private Logger logger = Logger.getLogger(SimpleEntityControllerTest.class);
     private AuthenticatedTestHelper ath;
     private OwnedResourceManagingHelper<SimpleEntity> ormh;
+    //// according to the RequestMapping annotation in the SimpleEntityController
     final static String serviceUrl = "/mysandbox";
 
-    //// initialize the ApplicationContext, helper objects and authenticate the users needed for the tests
+    //// Initialize the ApplicationContext, helper objects and authenticate the users needed for the tests.
     public SparqlConverterControllerTest() throws  UnirestException {
         //// load the needed modules and create the ApplicationContext
         ApplicationContext context = IntegrationTestSetup.getContext("simple-entity-controller-test-package.xml");

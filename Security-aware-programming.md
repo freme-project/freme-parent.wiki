@@ -8,6 +8,7 @@ FREME provides a framework to provide access control to any kind of database ent
 * A database field `visibility` which can be set to `PRIVATE` or `PUBLIC` controls the access control. Further, every OwnedResource has a database field `owner` which points to the user that has created the entity.
 * Everyone has read access to `PUBLIC` entities but only the owner has write (update / delete) access.
 * Only the owner can read, update or delete `PRIVATE` entities.
+See the [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html) to have an overview about FREME authentication.
 
 FREMECommon provides the entity superclass `OwnedResource` which can be used to ease the implementation of [Spring Data JPA](http://projects.spring.io/spring-data-jpa/) based entities hold by a certain FREME user. 
 A full implementation of restricted database entities has to contain implementations of the classes:
@@ -96,17 +97,25 @@ public class SimpleEntity extends OwnedResource {
     // @Override
     // public void postFetch(){
     //   // do deserialization via Jackson
-    //   ObjectMapper mapper = new ObjectMapper();
-    //   deserializedData = mapper.readValue(someData,
-    //   		TypeFactory.defaultInstance().constructCollectionType(List.class, OtherClass.class));
+    //   try{
+    //       ObjectMapper mapper = new ObjectMapper();
+    //       deserializedData = mapper.readValue(someData,
+    //               TypeFactory.defaultInstance().constructCollectionType(List.class, OtherClass.class));
+    //   } catch (IOException e) {
+    //       throw new InternalServerErrorException("Could not deserialize data.");
+    //   }
     // }
     // 
     //// This is executed before the entity will be persisted to the database
     // @Override
     // public void preSave(){     
     //   // do serialization via Jackson
-    //   ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-    //   someData = ow.writeValueAsString(deserializedData);
+    //   try {
+    //      ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+    //      someData = ow.writeValueAsString(deserializedData);
+    //    } catch (JsonProcessingException e) {
+    //        throw new BadRequestException("Could not serialize data.");
+    //    }
     // }
     //
     //// And define the getter/setter to access the deserialized data directly:

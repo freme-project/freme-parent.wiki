@@ -58,13 +58,13 @@ public class SimpleEntity extends OwnedResource {
     @Lob
     String someData;
 
-    //// This constructor is needed for spring jpa model
+    //// This constructor is needed for spring jpa schema
     //// construction. This occures very early in the Spring
     //// processing, so we call the parent constructor with 
     //// a parameter, which makes to set the owner to this value, 
     //// "null" in our case. Just calling "super();" would
     //// try to set the current authenticated user as owner, 
-    //// which does not exist during jpa model construction.
+    //// which does not exist during jpa schema construction.
     public SimpleEntity(){super(null);}
    
     public String getSomeData(){

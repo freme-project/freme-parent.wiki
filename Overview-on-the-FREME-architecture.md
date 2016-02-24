@@ -10,7 +10,8 @@ The framework was designed to fulfill these goals:
 
 * Decoupling and high modularity of its components
 * Reusability of the components
-* Easy integration of new services through re-use of components.
+* Easy integration of new services through re-use of components
+* Interoperability of the services through NIF
 
 # Elements of the architecture
 
@@ -45,6 +46,4 @@ During the course of the FREME project a set of e-Services has been created. Oth
 
 ## FREME packages
 
-FREME packages form the top layer of the architecture. FREME packages form 
-
-# Technical details
+FREME packages form the top layer of the architecture. When above text spoke about applications building on the FREME framework it actually means FREME packages. A FREME package is a set of basic services and e-Services. It consists of configuration files only that define the set of services and provide configuration for the e-Services. The package also provides a workflow to start the package and deploy it on a web server.

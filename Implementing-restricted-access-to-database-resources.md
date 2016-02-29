@@ -6,6 +6,7 @@ FREME provides a framework to provide access control to any kind of database ent
 * A database field `visibility` which can be set to `PRIVATE` or `PUBLIC` controls the access control. Further, every OwnedResource has a database field `owner` which points to the user that has created the entity.
 * Everyone has read access to `PUBLIC` entities but only the owner has write (update / delete) access.
 * Only the owner can read, update or delete `PRIVATE` entities.
+* Anonymous users (API requests that do not contain an authentication token) cannot create resources.  
 
 See also [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html) to have an overview about FREME authentication.
 

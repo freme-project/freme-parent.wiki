@@ -59,6 +59,11 @@ public class SimpleEntity extends OwnedResource {
     //// try to set the current authenticated user as owner, 
     //// which does not exist during jpa schema construction.
     public SimpleEntity(){super(null);}
+
+    public SimpleEntity(String data){
+       super();
+       this.someData = data;
+    }
    
     public String getSomeData(){
        return someData;
@@ -108,7 +113,7 @@ public interface SimpleEntityRepository extends OwnedResourceRepository<SimpleEn
 }
 ```
 
-### OwnedResource Data Access Object (OwnedResourceDAO)
+## OwnedResource Data Access Object (OwnedResourceDAO)
 
 CRUD operations should be performed via DAO objects inheriting from `OwnedResourceDAO`.  
 
@@ -120,6 +125,8 @@ Children of `OwnedResourceDAO` provide the following functionality:
  * `updateOwner(Entity entity, User newOwner)`
  
 All these methods ensure the needed access rights, that is read access for `findOneByIdentifier` and read and write access for the other methods. An `AccessDeniedException` is thrown if the access is permitted.  
+
+**NOTE**: The DAO class has to belong to 'eu.freme.persistence'.
 
 To enable default access restrictions just implement the abstract method `tableName()` according to your entity model class. By default, if you have not especially defined a table name via the `@Table` annotation, this should look like:
  
@@ -206,8 +213,7 @@ public class SimpleEntityController extends OwnedResourceManagingController<Simp
     @Override
     protected SimpleEntity createEntity(String body, Map<String, String> parameters, Map<String, String> headers) throws BadRequestException {
         //// implement body/parameter validation here
-        SimpleEntity newEntity = new SimpleEntity();
-        newEntity.setSomeData(body); 
+        SimpleEntity newEntity = new SimpleEntity(body);
         return newEntity;       
     }
 

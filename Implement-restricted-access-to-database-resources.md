@@ -22,7 +22,6 @@ A full implementation of restricted database entities has to contain implementat
 
 Have a look at the [Spring Security Reference Documentation](https://docs.spring.io/spring-security/site/docs/3.0.x/reference/springsecurity.html) if you want to dive deeper into the topic.
    
-   
 ## OwnedResource model
 
 Entities inheriting from OwnedResource contain the following fields:
@@ -127,12 +126,9 @@ Children of `OwnedResourceDAO` provide the following functionality:
  
 Except `findOneByIdentifierUnsecured`, these methods ensure the needed access rights, that is read access for `findOneByIdentifier` and read and write access for the other methods. An `AccessDeniedException` is thrown if the access is permitted. `findOneByIdentifierUnsecured` should be called (only) for identifier collision detection in your REST controller (if you have implemented a specific identifier, see below).
 
-**NOTE**: The DAO class has to belong to 'eu.freme.persistence'.
-
 To enable default access restrictions just implement the abstract method `tableName()` according to your entity model class. By default, if you have not especially defined a table name via the `@Table` annotation, this should look like:
  
 ```
-// Ensure to use this package, otherwise the repository interface will not be scanned by Spring!
 package eu.freme.common.persistence.dao;
 
 import eu.freme.common.persistence.model.SimpleEntity;

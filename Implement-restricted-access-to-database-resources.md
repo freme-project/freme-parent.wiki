@@ -8,7 +8,8 @@ FREME provides a framework to provide access control to any kind of database ent
 * Only the owner can read, update or delete `PRIVATE` entities.
 * Anonymous users (API requests that do not contain an authentication token) cannot create resources.  
 
-See also [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html) to have an overview about FREME authentication.
+See also [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html) to have an overview about FREME authentication. The restricted resources mentioned 
+there implement the OwnedResource architecture.
 
 FREMECommon provides the entity superclass `OwnedResource` which can be used to ease the implementation of [Spring Data JPA](http://projects.spring.io/spring-data-jpa/) based entities hold by a certain FREME user. 
 A full implementation of restricted database entities has to contain implementations of the classes:
@@ -40,20 +41,11 @@ A simple entity model class could look like this:
 // Ensure to use this package, otherwise your entities are not integrated into the database schema!
 package eu.freme.common.persistence.model
 
-//// if you want to do some manual (de)serialization of complex objects, uncomment this
-// import com.fasterxml.jackson.annotation.JsonIgnore;
-// import com.fasterxml.jackson.core.JsonProcessingException;
-// import com.fasterxml.jackson.databind.ObjectMapper;
-// import com.fasterxml.jackson.databind.ObjectWriter;
-// import com.fasterxml.jackson.databind.type.TypeFactory;
-
 @Entity
 //// uncomment this to set a specific table name
 // @Table(name = "TABLE_NAME")
 public class SimpleEntity extends OwnedResource {
     
-    //// see description below (Using complex objects)
-    // @JsonIgnore 
     @Lob
     String someData;
 
@@ -91,49 +83,6 @@ public class SimpleEntity extends OwnedResource {
     //    this.name = newName;
     // }   
     
-    //// Using complex objects
-    //// If you want to use complex objects 
-    //// with manual (de)serialization,
-    //// add @JsonIgnore to the serialized data to avoid 
-    //// replication in the produced json.
-    // @Transient // do not persist this to the database
-    // List<OtherClass> deserializedData;
-    //
-    //// Furthermore, overwrite the following methods:
-    //// This is executed after the entity was created from the database content
-    // @Override
-    // public void postFetch(){
-    //   // do deserialization via Jackson
-    //   try{
-    //       ObjectMapper mapper = new ObjectMapper();
-    //       deserializedData = mapper.readValue(someData,
-    //               TypeFactory.defaultInstance().constructCollectionType(List.class, OtherClass.class));
-    //   } catch (IOException e) {
-    //       throw new InternalServerErrorException("Could not deserialize data.");
-    //   }
-    // }
-    // 
-    //// This is executed before the entity will be persisted to the database
-    // @Override
-    // public void preSave(){     
-    //   // do serialization via Jackson
-    //   try {
-    //      ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-    //      someData = ow.writeValueAsString(deserializedData);
-    //    } catch (JsonProcessingException e) {
-    //        throw new BadRequestException("Could not serialize data.");
-    //    }
-    // }
-    //
-    //// And define the getter/setter to access the deserialized data directly:
-    // 
-    // public List<OtherClass> getDeserializedData(){ 
-    //    return deserializedData;
-    // }
-    // 
-    // public void setDeserializedData(List<OtherClass> newData){
-    //    this.deserializedData = newData;
-    // }
 }
 ```
 

@@ -22,7 +22,7 @@ A full implementation of restricted database entities has to contain implementat
 Have a look at the [Spring Security Reference Documentation](https://docs.spring.io/spring-security/site/docs/3.0.x/reference/springsecurity.html) if you want to dive deeper into the topic.
    
    
-### OwnedResource model
+## OwnedResource model
 
 Entities inheriting from OwnedResource contain the following fields:
 
@@ -137,7 +137,7 @@ public class SimpleEntity extends OwnedResource {
 }
 ```
 
-### OwnedResourceRepository
+## OwnedResourceRepository
 
 To enable the database interface via [Spring Data JPA](http://projects.spring.io/spring-data-jpa/) you can implement a class inheriting from `OwnedResourceRepository`. By default, just a getter for entities via the `id` field is initialized. If this satisfies your needs, let the class empty:
 
@@ -331,8 +331,8 @@ public class SimpleEntityControllerTest {
 
         //// Let the ormh do all CRUD checks. To Check the behaviour when 
         //// calling not existing entities, we have to provide an identifier
-        //// which must not belong to an entity: "9999".
-        ormh.checkCRUDOperations(createRequest , updateRequest, expectedCreatedEntity, expectedUpdatedEntity, "9999");
+        //// which must not belong to an entity: "-1".
+        ormh.checkCRUDOperations(createRequest , updateRequest, expectedCreatedEntity, expectedUpdatedEntity, "-1");
     }
 }
 

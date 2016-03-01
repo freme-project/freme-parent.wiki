@@ -229,7 +229,7 @@ OwnedResourceManagingHelper includes the following methods:
  * `checkCRUDOperations`: check CRUD (CREATE, READ, UPDATE and DELETE) operations of the controller
  * `createEntity`: sends a request to the controller to create an entity 
  * `getEntity`: sends a request to the controller to fetch a certain entity
- * `getAllEntities`: sends a request to the controller to fetch all read accessible entities, for further infromation, see [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html)
+ * `getAllEntities`: sends a request to the controller to fetch all read accessible entities, for further information, see [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html)
  * `updateEntity`: sends a request to the controller to update a certain entity
  * `deleteEntity`: sends a request to the controller to delete a certain entity
 

@@ -120,11 +120,12 @@ CRUD operations should be performed via DAO objects inheriting from `OwnedResour
 Children of `OwnedResourceDAO` provide the following functionality:
 
  * `findOneByIdentifier(String identifier)`
+ * `findOneByIdentifierUnsecured(String identifier)`
  * `save(Entity entity)`
  * `delete(Entity entity)`
  * `updateOwner(Entity entity, User newOwner)`
  
-All these methods ensure the needed access rights, that is read access for `findOneByIdentifier` and read and write access for the other methods. An `AccessDeniedException` is thrown if the access is permitted.  
+Except `findOneByIdentifierUnsecured`, these methods ensure the needed access rights, that is read access for `findOneByIdentifier` and read and write access for the other methods. An `AccessDeniedException` is thrown if the access is permitted. `findOneByIdentifierUnsecured` should be called (only) for identifier collision detection in your REST controller (if you have implemented a specific identifier, see below).
 
 **NOTE**: The DAO class has to belong to 'eu.freme.persistence'.
 
@@ -148,7 +149,7 @@ public String tableName() {
 }
 ```
  
-If you have the need for a specific identifier other than the auto incremented `id`, you have to overwrite the method `findOneByIdentifierUnsecured`. The following code uses the field `name` as entity identifier:
+If you have the need for a specific identifier other than the auto incremented `id`, you have to overwrite the method `findOneByIdentifierUnsecured`, which is called by `findOneByIdentifier`. The following code uses the field `name` as entity identifier:
  
 ```
 @Override

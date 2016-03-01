@@ -8,7 +8,7 @@ FREME provides a framework to provide access control to any kind of database ent
 * Only the owner can read, update or delete `PRIVATE` entities.
 * Anonymous users (API requests that do not contain an authentication token) cannot create resources.  
 
-See also [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html) to have an overview about FREME authentication. The restricted resources mentioned 
+**NOTE**: See also [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html) to have an overview about FREME authentication. The restricted resources mentioned 
 there implement the OwnedResource architecture.
 
 FREMECommon provides the entity superclass `OwnedResource` which can be used to ease the implementation of [Spring Data JPA](http://projects.spring.io/spring-data-jpa/) based entities hold by a certain FREME user. 
@@ -34,6 +34,8 @@ Entities inheriting from OwnedResource contain the following fields:
  * `description`: a short description
  
 Furthermore they have to implement the java interface `Serializable`.
+
+**NOTE**: To let Spring JPA include your entity into the databse schema, your entity class has to belong to the package `eu.freme.common.persistence`.
 
 A simple entity model class could look like this:
 
@@ -88,7 +90,11 @@ public class SimpleEntity extends OwnedResource {
 
 ## OwnedResourceRepository
 
-To enable the database interface via [Spring Data JPA](http://projects.spring.io/spring-data-jpa/) you can implement a class inheriting from `OwnedResourceRepository`. By default, just a getter for entities via the `id` field is initialized. If this satisfies your needs, let the class empty:
+To enable the database interface via [Spring Data JPA](http://projects.spring.io/spring-data-jpa/) you can implement a class inheriting from `OwnedResourceRepository`. 
+
+**NOTE**: Your repository class has to belong to the package `eu.freme.common.persistence` to let Spring JPA notice your repository interface. Otherwise the database accessors are not constructed.
+
+By default, just a getter for entities via the `id` field is initialized. If this satisfies your needs, let the class empty:
 
 ```
 // Ensure to use this package, otherwise the repository interface will not be scanned by Spring!

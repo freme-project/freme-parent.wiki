@@ -8,7 +8,7 @@ FREME provides a framework to provide access control to any kind of database ent
 * Only the owner can read, update or delete `PRIVATE` entities.
 * Anonymous users (API requests that do not contain an authentication token) cannot create resources.  
 
-**NOTE**: See also [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html) to have an overview about FREME authentication. The restricted resources mentioned 
+**NOTE**: See also the [knowledge-base authentication article](http://api-dev.freme-project.eu/doc/knowledge-base/authentication.html) to have an overview about FREME authentication. The restricted resources mentioned 
 there implement the OwnedResource architecture.
 
 FREMECommon provides the entity superclass `OwnedResource` which can be used to ease the implementation of [Spring Data JPA](http://projects.spring.io/spring-data-jpa/) based entities hold by a certain FREME user. 
